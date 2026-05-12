@@ -423,6 +423,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     sendResponse({ ok: true });
     return false;
   }
+  if (msg.action === 'ping') {
+    sendResponse({ ok: true, ts: Date.now(), version: chrome.runtime.getManifest().version });
+    return false;
+  }
   // Messages from offscreen document
   if (msg.action === 'peerReady') {
     ensureHostStateLoaded().then(async () => {
